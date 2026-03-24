@@ -1,0 +1,25 @@
+# Python Publish
+
+name: Publish Python Package
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v2
+    - name: Set up Python
+      uses: actions/setup-python@v2
+      with:
+        python-version: '3.x'
+    - run: | 
+        python -m pip install --upgrade pip
+        pip install twine
+    - run: | 
+        python setup.py sdist bdist_wheel
+    - run: | 
+        twine upload dist/*
