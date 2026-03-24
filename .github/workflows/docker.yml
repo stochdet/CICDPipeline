@@ -1,0 +1,25 @@
+# Docker Build and Push
+
+name: Docker Build and Push
+
+env:
+  REGISTRY: myregistry
+  REPOSITORY: myrepository
+  TAG: latest
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v2
+    - name: Login to Docker Hub
+      run: echo ${{ secrets.DOCKER_PASSWORD }} | docker login -u ${{ secrets.DOCKER_USERNAME }} --password-stdin
+    - name: Build Docker image
+      run: docker build . -t $REGISTRY/$REPOSITORY:$TAG
+    - name: Push Docker image
+      run: docker push $REGISTRY/$REPOSITORY:$TAG
